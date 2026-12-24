@@ -18,6 +18,9 @@ NEEDLES = ['bun', 'cheese', 'pickles']
 def check(line):
     assert 1 <= len(line) <= MAX_CHARS, f"line is {len(line)} chars, gate is {MAX_CHARS}"
     assert line == line.strip(), "no leading/trailing whitespace"
+    assert "\n" not in line, "recipe must be one line"
+    assert line.count(",") >= 4, "recipe should list several components"
+    assert line.lower() == line or line[0].isupper(), "recipe casing looks wrong"
     for needle in NEEDLES:
         assert needle in line, f"missing required detail: {needle}"
 
